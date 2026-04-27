@@ -97,10 +97,17 @@ body {
 
 .app-container {
     width: 100%;
-    max-width: 500px;
-    padding: 2.5rem;
+    max-width: 600px;
+    padding: 2rem;
     position: relative;
     z-index: 10;
+    margin: 2rem auto;
+}
+
+@media (min-width: 1024px) {
+    .app-container {
+        max-width: 700px;
+    }
 }
 
 /* Header */
@@ -329,6 +336,19 @@ input[type="text"], input[type="date"], select {
     grid-template-columns: 1fr auto;
     gap: 15px;
     animation: fadeInUp 0.8s var(--transition-slow) 0.2s both;
+}
+
+@media (max-width: 480px) {
+    .controls-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .filter-tabs {
+        overflow-x: auto;
+        padding-bottom: 5px;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
 }
 
 .search-wrapper {
@@ -647,8 +667,49 @@ footer {
 .exit { animation: itemOut 0.4s forwards; }
 
 /* Mobile Optimizations */
-@media (max-width: 480px) {
-    .title { font-size: 2.5rem; }
-    .app-container { padding: 1.5rem; }
-    .input-details { flex-direction: column; gap: 10px; }
+@media (max-width: 600px) {
+    .app-container {
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+    
+    .title {
+        font-size: 2.5rem;
+    }
+    
+    .timer-display {
+        font-size: 2.8rem;
+    }
+    
+    .input-details {
+        flex-direction: column;
+        gap: 12px;
+    }
+    
+    .detail-group select, .detail-group input {
+        width: 100%;
+        padding: 8px;
+        background: rgba(61, 64, 91, 0.05);
+        border-radius: 8px;
+    }
+    
+    .task-item {
+        padding: 0.8rem;
+    }
+    
+    .task-actions {
+        flex-direction: column;
+        gap: 2px;
+    }
+}
+
+@media (max-width: 400px) {
+    .title {
+        font-size: 2rem;
+    }
+    
+    .filter-tab {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
 }
