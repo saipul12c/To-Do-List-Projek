@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seni Fokus — Daftar Tugas Premium</title>
+    <meta name="description" content="Sebuah daftar tugas minimalis yang dirancang untuk membantu Anda tetap fokus dengan estetika organik dan fitur premium.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="light-theme">
+    <div class="grain"></div>
+    <div class="blobs">
+        <div class="blob"></div>
+        <div class="blob"></div>
+    </div>
+    
+    <main class="app-container">
+        <header>
+            <div class="header-top">
+                <h1 class="title">Seni Fokus</h1>
+                <button id="themeToggle" class="icon-btn" aria-label="Ganti Tema">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+            <p class="subtitle">Curahkan pikiran, selesaikan perlahan.</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Pomodoro Timer Section -->
+            <div class="timer-card" id="timerCard">
+                <div class="timer-display">
+                    <span id="timerMinutes">25</span>:<span id="timerSeconds">00</span>
+                </div>
+                <div class="timer-controls">
+                    <button id="timerStart" class="timer-btn primary">Mulai Fokus</button>
+                    <button id="timerReset" class="timer-btn secondary">Reset</button>
+                </div>
+                <p class="timer-label">Sesi Fokus Pomodoro</p>
+            </div>
+        </header>
+
+        <section class="input-section">
+            <div class="input-card">
+                <div class="input-wrapper">
+                    <input type="text" id="taskInput" placeholder="Apa yang ingin Anda capai?" autocomplete="off">
+                    <button id="addBtn" aria-label="Tambah tugas">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    </button>
+                </div>
+                <div class="input-details">
+                    <div class="detail-group">
+                        <label for="taskPriority">Prioritas</label>
+                        <select id="taskPriority">
+                            <option value="low">Rendah</option>
+                            <option value="medium" selected>Sedang</option>
+                            <option value="high">Tinggi</option>
+                        </select>
+                    </div>
+                    <div class="detail-group">
+                        <label for="taskDate">Tenggat</label>
+                        <input type="date" id="taskDate">
+                    </div>
+                    <div class="detail-group">
+                        <label for="taskCategory">Kategori</label>
+                        <select id="taskCategory">
+                            <option value="umum"> Umum</option>
+                            <option value="kerja">💼 Kerja</option>
+                            <option value="pribadi">🏠 Pribadi</option>
+                            <option value="belajar">📚 Belajar</option>
+                            <option value="kesehatan">🧘 Kesehatan</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="controls-section">
+            <div class="search-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="searchInput" placeholder="Cari tugas...">
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">Semua</button>
+                <button class="filter-tab" data-filter="active">Aktif</button>
+                <button class="filter-tab" data-filter="completed">Selesai</button>
+            </div>
+            <div class="sort-wrapper">
+                <select id="sortSelect">
+                    <option value="newest">Terbaru</option>
+                    <option value="oldest">Terlama</option>
+                    <option value="priority">Prioritas</option>
+                    <option value="deadline">Tenggat</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="list-section">
+            <ul id="taskList">
+                <!-- Task items will be injected here -->
+            </ul>
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-icon">✨</div>
+                <p>Belum ada tugas. Nikmati ketenangan Anda.</p>
+            </div>
+        </section>
+
+        <footer>
+            <div class="stats">
+                <span id="taskCount">0</span> tugas tersisa
+            </div>
+            <button id="clearCompleted" class="btn-text">Bersihkan yang selesai</button>
+        </footer>
+    </main>
+
+    <!-- Modal Edit Task -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <h3>Edit Tugas</h3>
+            <input type="text" id="editTaskInput">
+            <div class="modal-actions">
+                <button id="cancelEdit" class="btn-secondary">Batal</button>
+                <button id="saveEdit" class="btn-primary">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
